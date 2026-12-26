@@ -1,0 +1,26 @@
+{"text": "Please email the minutes to priya.sharma@example.com", "expected": ["priya.sharma@example.com"]}
+{"text": "My number is +91 98220 12345, call after six.", "expected": ["+91 98220 12345"]}
+{"text": "Rahul Deshmukh will present the design on Friday.", "expected": ["Rahul Deshmukh"]}
+{"text": "Sneha moved to Mumbai last month.", "expected": ["Sneha", "Mumbai"]}
+{"text": "Ship it to 14 MG Road, Shivajinagar, Pune 411005.", "expected": ["14 MG Road, Shivajinagar, Pune 411005"]}
+{"text": "AWS_ACCESS_KEY_ID={AWS}", "expected": ["{AWS}"]}
+{"text": "openai.api_key = \"{OPENAI}\"", "expected": ["{OPENAI}"]}
+{"text": "git remote add origin https://{GITHUB}@github.com/team/repo.git", "expected": ["{GITHUB}"]}
+{"text": "Authorization: Bearer {JWT}", "expected": ["{JWT}"]}
+{"text": "DB_PASSWORD=Winter@2026pune", "expected": ["Winter@2026pune"]}
+{"text": "const config = { password: 'hunter2hunter' };", "expected": ["hunter2hunter"]}
+{"text": "mongodb://root:pa55w0rdX@10.12.0.4:27017", "expected": ["pa55w0rdX", "10.12.0.4"]}
+{"text": "signing value q7Rt2LmZ9xKp4VbN8sWd1 for staging", "expected": ["q7Rt2LmZ9xKp4VbN8sWd1"]}
+{"text": "my password is Kolhapur#1998", "expected": ["Kolhapur#1998"]}
+{"text": "PAN ABCPD1234E was submitted.", "expected": ["ABCPD1234E"]}
+{"text": "Card 4111 1111 1111 1111 expired.", "expected": ["4111 1111 1111 1111"]}
+{"text": "password = \"changeme\"", "expected": []}
+{"text": "api_key = os.environ[\"API_KEY\"]", "expected": []}
+{"text": "token = \"<YOUR_TOKEN_HERE>\"", "expected": []}
+{"text": "def get_user_profile_by_identifier(user_id): return db.find(user_id)", "expected": []}
+{"text": "Read https://docs.python.org/3/library/asyncio.html before the review.", "expected": []}
+{"text": "The commit 9fceb02d0ae598e95dc970b74767f19372d61af8 fixed the bug.", "expected": []}
+{"text": "Invoice 1234567890123 is pending.", "expected": []}
+{"text": "The server listens on 127.0.0.1 port 8000.", "expected": []}
+{"text": "Explain how a binary search tree stays balanced.", "expected": []}
+{"text": "Python and React are used in this project.", "expected": []}

@@ -1,0 +1,40 @@
+services:
+  frontend:
+    build: ./frontend
+    ports: ["127.0.0.1:5173:80"]
+    networks: [edge, isolated]
+    depends_on: [backend]
+
+  backend:
+    build: ./backend
+    environment:
+      OMNI_BACKEND: ${OMNI_BACKEND:-ollama}
+      OMNI_OLLAMA_URL: http://ollama:11434
+      OMNI_OLLAMA_MODEL: ${OMNI_OLLAMA_MODEL:-llama3.2:3b}
+      OMNI_DB_URL: sqlite:////data/audit.db
+    volumes: [audit:/data]
+    networks: [isolated]   # no route to the internet
+    restart: unless-stopped
+
+  ollama:
+    image: ollama/ollama
+    volumes: [models:/root/.ollama]
+    networks: [isolated]
+    restart: unless-stopped
+
+  # Run once while online:  docker compose run --rm model-pull
+  model-pull:
+    image: ollama/ollama
+    profiles: [setup]
+    volumes: [models:/root/.ollama]
+    networks: [edge]
+    entrypoint: ["sh", "-c", "ollama serve & sleep 5 && ollama pull ${OMNI_OLLAMA_MODEL:-llama3.2:3b}"]
+
+networks:
+  edge:
+  isolated:
+    internal: true
+
+volumes:
+  audit:
+  models:
