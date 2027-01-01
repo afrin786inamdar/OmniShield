@@ -6,7 +6,7 @@ Offline-first, on-device privacy firewall for LLM prompts: detect, redact, revie
 Needs Python 3.11+, Node 20+ and [Ollama](https://ollama.com).
 
 ```bash
-ollama pull llama3.2:3b
+ollama pull llama3.2:1b
 
 # terminal 1
 cd backend

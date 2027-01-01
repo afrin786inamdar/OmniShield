@@ -1,4 +1,4 @@
-"""PDF / DOCX text extraction, entirely in memory (FR-2, HI-3)."""
+"""PDF / DOCX / image text extraction, entirely in memory (FR-2, FR-4, HI-3)."""
 import io
 from dataclasses import dataclass, field
 
@@ -6,7 +6,10 @@ import pymupdf
 from docx import Document
 from docx.table import Table
 
+from .image import ocr_image
 from .text import normalize
+
+OCR_WARNING = "Text was read with OCR. Check it carefully, especially keys and passwords."
 
 
 @dataclass
@@ -40,8 +43,11 @@ def extract_pdf(data: bytes) -> Extracted:
     with pymupdf.open(stream=data, filetype="pdf") as doc:
         for number, page in enumerate(doc, 1):
             content = page.get_text()
-            if page.get_images():
-                warnings.append(f"Page {number} contains images. Text inside them was NOT scanned (OCR is Phase 2).")
+            if not content.strip():  # scanned page
+                content = ocr_image(page.get_pixmap(dpi=200).tobytes("png")).text
+                warnings.append(f"Page {number}: {OCR_WARNING}")
+            elif page.get_images():
+                warnings.append(f"Page {number} contains images. Text inside them was NOT scanned.")
             parts.append((f"page {number}", content))
     return _join(parts, warnings)
 
@@ -66,10 +72,23 @@ def extract_docx(data: bytes) -> Extracted:
     return _join(parts, warnings)
 
 
+def extract_image(data: bytes) -> Extracted:
+    return _join([("image", ocr_image(data).text)], [OCR_WARNING])
+
+
 def extract(filename: str, data: bytes) -> Extracted:
     name = filename.lower()
+
     if name.endswith(".pdf"):
         return extract_pdf(data)
+
     if name.endswith(".docx"):
         return extract_docx(data)
-    raise ValueError("Only .pdf and .docx files are supported")
+
+    if name.endswith((
+        ".png", ".jpg", ".jpeg", ".webp", ".bmp", ".gif",
+        ".tif", ".tiff", ".heic", ".heif", ".avif"
+    )):
+        return extract_image(data)
+
+    raise ValueError("Only PDF, Word and image files are supported")

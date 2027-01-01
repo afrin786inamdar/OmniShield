@@ -10,7 +10,7 @@ services:
     environment:
       OMNI_BACKEND: ${OMNI_BACKEND:-ollama}
       OMNI_OLLAMA_URL: http://ollama:11434
-      OMNI_OLLAMA_MODEL: ${OMNI_OLLAMA_MODEL:-llama3.2:3b}
+      OMNI_OLLAMA_MODEL: ${OMNI_OLLAMA_MODEL:-llama3.2:1b}
       OMNI_DB_URL: sqlite:////data/audit.db
     volumes: [audit:/data]
     networks: [isolated]   # no route to the internet
@@ -28,7 +28,7 @@ services:
     profiles: [setup]
     volumes: [models:/root/.ollama]
     networks: [edge]
-    entrypoint: ["sh", "-c", "ollama serve & sleep 5 && ollama pull ${OMNI_OLLAMA_MODEL:-llama3.2:3b}"]
+    entrypoint: ["sh", "-c", "ollama serve & sleep 5 && ollama pull ${OMNI_OLLAMA_MODEL:-llama3.2:1b}"]
 
 networks:
   edge:
